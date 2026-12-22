@@ -141,34 +141,44 @@ class PackageCard extends ConsumerWidget {
                 ),
               ],
               const SizedBox(height: 12),
-              Row(
+              Wrap(
+                spacing: 12,
+                runSpacing: 6,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   _MetricChip(
                     icon: Icons.thumb_up_alt_outlined,
                     value: formatCompactNumber(score.likeCount),
                     label: 'Likes',
                   ),
-                  const SizedBox(width: 12),
                   _MetricChip(
                     icon: Icons.workspace_premium_outlined,
                     value: pointsText,
                     label: 'Pontos',
                   ),
-                  if (score.downloadCount30Days != null) ...[
-                    const SizedBox(width: 12),
+                  if (score.downloadCount30Days != null)
                     _MetricChip(
                       icon: Icons.download_outlined,
                       value: formatCompactNumber(score.downloadCount30Days!),
                       label: '30d',
                     ),
-                  ],
-                  const Spacer(),
                   if (package.published != null)
-                    Text(
-                      formatRelativeDate(package.published),
-                      style: theme.textTheme.labelSmall?.copyWith(
-                        color: colorScheme.onSurfaceVariant,
-                      ),
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.schedule_rounded,
+                          size: 13,
+                          color: colorScheme.onSurfaceVariant,
+                        ),
+                        const SizedBox(width: 4),
+                        Text(
+                          formatRelativeDate(package.published),
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            color: colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
                     ),
                 ],
               ),
@@ -222,12 +232,16 @@ class _SmallBadge extends StatelessWidget {
         children: [
           Icon(icon, size: 12, color: color),
           const SizedBox(width: 4),
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.w600,
-              color: color,
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w600,
+                color: color,
+              ),
             ),
           ),
         ],

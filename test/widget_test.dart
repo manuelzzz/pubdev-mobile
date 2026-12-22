@@ -1,7 +1,9 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pub_dev_mobile/app.dart';
 import 'package:pub_dev_mobile/core/theme/theme_provider.dart';
+import 'package:pub_dev_mobile/core/widgets/package_card.dart';
 import 'package:pub_dev_mobile/features/packages/data/package_repository.dart';
 import 'package:pub_dev_mobile/features/packages/domain/package_models.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -128,5 +130,61 @@ void main() {
     await tester.tap(find.text('Favoritos'));
     await tester.pumpAndSettle();
     expect(find.text('Nenhum favorito ainda'), findsOneWidget);
+  });
+
+  testWidgets('PackageCard does not overflow on narrow screens', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+
+    final longPackage = PackageSummary(
+      name: 'very_long_package_name_example',
+      latestVersion: '12.34.56',
+      description: 'A package with large metrics to ensure no RenderFlex overflow occurs.',
+      published: DateTime(2025, 1, 15),
+      publisherId: 'verified.publisher.example.dev',
+      score: const PackageScore(
+        grantedPoints: 160,
+        maxPoints: 160,
+        likeCount: 14500,
+        downloadCount30Days: 2450000,
+        tags: [
+          'is:flutter-favorite',
+          'sdk:flutter',
+          'sdk:dart',
+          'platform:android',
+          'platform:ios',
+          'platform:web',
+        ],
+      ),
+    );
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
+        ],
+        child: MaterialApp(
+          home: Scaffold(
+            body: Center(
+              child: SizedBox(
+                width: 320,
+                child: PackageCard(
+                  package: longPackage,
+                  onTap: () {},
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    expect(find.text('very_long_package_name_example'), findsOneWidget);
+    expect(find.text('14.5k'), findsOneWidget);
+    expect(find.text('160/160'), findsOneWidget);
+    expect(find.text('2.5M'), findsOneWidget);
   });
 }
