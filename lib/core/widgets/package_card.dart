@@ -7,11 +7,7 @@ import '../theme/app_theme.dart';
 import '../utils/formatters.dart';
 
 class PackageCard extends ConsumerWidget {
-  const PackageCard({
-    super.key,
-    required this.package,
-    required this.onTap,
-  });
+  const PackageCard({super.key, required this.package, required this.onTap});
 
   final PackageSummary package;
   final VoidCallback onTap;
@@ -113,9 +109,7 @@ class PackageCard extends ConsumerWidget {
                         : 'Adicionar aos favoritos',
                     visualDensity: VisualDensity.compact,
                     onPressed: () {
-                      ref
-                          .read(favoritesProvider.notifier)
-                          .toggle(package.name);
+                      ref.read(favoritesProvider.notifier).toggle(package.name);
                     },
                     icon: Icon(
                       isFav
@@ -189,10 +183,7 @@ class PackageCard extends ConsumerWidget {
                   runSpacing: 4,
                   children: [
                     for (final sdk in score.sdks)
-                      _TagChip(
-                        label: sdk.toUpperCase(),
-                        isPrimary: true,
-                      ),
+                      _TagChip(label: sdk.toUpperCase(), isPrimary: true),
                     for (final platform in score.platforms.take(5))
                       _TagChip(label: platform),
                     if (score.platforms.length > 5)
@@ -289,10 +280,7 @@ class _MetricChip extends StatelessWidget {
 }
 
 class _TagChip extends StatelessWidget {
-  const _TagChip({
-    required this.label,
-    this.isPrimary = false,
-  });
+  const _TagChip({required this.label, this.isPrimary = false});
 
   final String label;
   final bool isPrimary;

@@ -31,8 +31,9 @@ class FavoritesNotifier extends Notifier<Set<String>> {
   }
 }
 
-final favoritePackagesProvider =
-    FutureProvider<List<PackageSummary>>((ref) async {
+final favoritePackagesProvider = FutureProvider<List<PackageSummary>>((
+  ref,
+) async {
   final favoriteNames = ref.watch(favoritesProvider);
   if (favoriteNames.isEmpty) {
     return const <PackageSummary>[];

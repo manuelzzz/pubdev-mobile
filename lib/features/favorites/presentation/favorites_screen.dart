@@ -27,8 +27,7 @@ class FavoritesScreen extends ConsumerWidget {
           ? EmptyStateView(
               icon: Icons.favorite_border_rounded,
               title: 'Nenhum favorito ainda',
-              subtitle:
-                  'Toque no ícone de coração em qualquer pacote para salvá-lo aqui e acessar rapidamente.',
+              subtitle: 'Toque no ícone de coração em qualquer pacote para salvá-lo aqui e acessar rapidamente.',
               actionLabel: 'Explorar pacotes',
               onAction: () => context.go('/search'),
             )
@@ -43,8 +42,7 @@ class FavoritesScreen extends ConsumerWidget {
                   return EmptyStateView(
                     icon: Icons.cloud_off_rounded,
                     title: 'Sem detalhes disponíveis',
-                    subtitle:
-                        'Não foi possível obter os metadados dos favoritos agora.',
+                    subtitle: 'Não foi possível obter os metadados dos favoritos agora.',
                     actionLabel: 'Tentar novamente',
                     onAction: () => ref.invalidate(favoritePackagesProvider),
                   );

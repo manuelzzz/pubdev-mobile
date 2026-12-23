@@ -13,10 +13,7 @@ import '../../packages/domain/package_models.dart';
 import '../../packages/presentation/providers/package_providers.dart';
 
 class PackageDetailScreen extends ConsumerWidget {
-  const PackageDetailScreen({
-    super.key,
-    required this.packageName,
-  });
+  const PackageDetailScreen({super.key, required this.packageName});
 
   final String packageName;
 
@@ -108,8 +105,9 @@ class PackageDetailScreen extends ConsumerWidget {
                       onOpenReplacement: info.replacedBy == null
                           ? null
                           : () {
-                              final encoded =
-                                  Uri.encodeComponent(info.replacedBy!);
+                              final encoded = Uri.encodeComponent(
+                                info.replacedBy!,
+                              );
                               context.push('/package/$encoded');
                             },
                     ),
@@ -319,8 +317,10 @@ class _DetailHeader extends StatelessWidget {
                 feedbackMessage: 'Comando copiado!',
               ),
               child: Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 10,
+                ),
                 child: Row(
                   children: [
                     Icon(
@@ -387,10 +387,14 @@ class _DetailHeader extends StatelessWidget {
               children: [
                 for (final sdk in score.sdks)
                   Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 3,
+                    ),
                     decoration: BoxDecoration(
-                      color: colorScheme.primaryContainer.withValues(alpha: 0.7),
+                      color: colorScheme.primaryContainer.withValues(
+                        alpha: 0.7,
+                      ),
                       borderRadius: BorderRadius.circular(6),
                     ),
                     child: Text(
@@ -404,8 +408,10 @@ class _DetailHeader extends StatelessWidget {
                   ),
                 for (final platform in score.platforms)
                   Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 3,
+                    ),
                     decoration: BoxDecoration(
                       color: colorScheme.surfaceContainerHighest,
                       borderRadius: BorderRadius.circular(6),
@@ -437,11 +443,7 @@ class _DetailHeader extends StatelessWidget {
 }
 
 class _Pill extends StatelessWidget {
-  const _Pill({
-    required this.icon,
-    required this.label,
-    required this.color,
-  });
+  const _Pill({required this.icon, required this.label, required this.color});
 
   final IconData icon;
   final String label;
@@ -578,8 +580,7 @@ class _DocsTab extends ConsumerWidget {
             title: isChangelog
                 ? 'Changelog não disponível'
                 : 'README não disponível',
-            subtitle:
-                'Este pacote não incluiu este arquivo ou ele excede o limite de download.',
+            subtitle: 'Este pacote não incluiu este arquivo ou ele excede o limite de download.',
           );
         }
 
@@ -593,13 +594,10 @@ class _DocsTab extends ConsumerWidget {
             }
           },
           styleSheet: MarkdownStyleSheet.fromTheme(Theme.of(context)).copyWith(
-            code: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  fontFamily: 'monospace',
-                ),
+            code: Theme.of(context).textTheme.bodySmall
+                ?.copyWith(fontFamily: 'monospace'),
             codeblockDecoration: BoxDecoration(
-              color: Theme.of(context)
-                  .colorScheme
-                  .surfaceContainerHighest
+              color: Theme.of(context).colorScheme.surfaceContainerHighest
                   .withValues(alpha: 0.7),
               borderRadius: BorderRadius.circular(10),
             ),
@@ -647,8 +645,9 @@ class _VersionsTab extends StatelessWidget {
                   version.version,
                   style: theme.textTheme.titleSmall?.copyWith(
                     fontWeight: FontWeight.w700,
-                    decoration:
-                        version.retracted ? TextDecoration.lineThrough : null,
+                    decoration: version.retracted
+                        ? TextDecoration.lineThrough
+                        : null,
                   ),
                 ),
                 if (index == 0)
@@ -742,8 +741,10 @@ class _InfoTab extends StatelessWidget {
                     score.maxPoints != null &&
                     score.maxPoints! > 0) ...[
                   LinearProgressIndicator(
-                    value: (score.grantedPoints! / score.maxPoints!)
-                        .clamp(0.0, 1.0),
+                    value: (score.grantedPoints! / score.maxPoints!).clamp(
+                      0.0,
+                      1.0,
+                    ),
                     minHeight: 8,
                     borderRadius: BorderRadius.circular(4),
                   ),

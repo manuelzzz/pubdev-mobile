@@ -120,12 +120,13 @@ class PackageVersion {
     final pubspecMap = pubspecJson is Map<String, dynamic>
         ? pubspecJson
         : (pubspecJson is Map
-            ? Map<String, dynamic>.from(pubspecJson)
-            : <String, dynamic>{});
+              ? Map<String, dynamic>.from(pubspecJson)
+              : <String, dynamic>{});
 
     final publishedRaw = json['published'];
-    final published =
-        publishedRaw is String ? DateTime.tryParse(publishedRaw) : null;
+    final published = publishedRaw is String
+        ? DateTime.tryParse(publishedRaw)
+        : null;
 
     return PackageVersion(
       version: (json['version'] ?? pubspecMap['version'] ?? '').toString(),
@@ -158,8 +159,8 @@ class PackageInfo {
     final latestMap = latestJson is Map<String, dynamic>
         ? latestJson
         : (latestJson is Map
-            ? Map<String, dynamic>.from(latestJson)
-            : <String, dynamic>{});
+              ? Map<String, dynamic>.from(latestJson)
+              : <String, dynamic>{});
 
     final rawVersions = json['versions'];
     final versions = <PackageVersion>[];
@@ -178,8 +179,7 @@ class PackageInfo {
     // Sort newest first by published date (falling back to reversed API order).
     final hasDates = versions.any((v) => v.published != null);
     final sortedVersions = hasDates
-        ? ([...versions]
-          ..sort((a, b) {
+        ? ([...versions]..sort((a, b) {
             final ad = a.published ?? DateTime.fromMillisecondsSinceEpoch(0);
             final bd = b.published ?? DateTime.fromMillisecondsSinceEpoch(0);
             return bd.compareTo(ad);
@@ -297,10 +297,7 @@ class PackageDetail {
 
 @immutable
 class PackageDocs {
-  const PackageDocs({
-    this.readme,
-    this.changelog,
-  });
+  const PackageDocs({this.readme, this.changelog});
 
   final String? readme;
   final String? changelog;
@@ -391,12 +388,12 @@ class SearchFilter {
 
   @override
   int get hashCode => Object.hash(
-        query,
-        sdk,
-        Object.hashAllUnordered(platforms),
-        flutterFavoriteOnly,
-        sort,
-      );
+    query,
+    sdk,
+    Object.hashAllUnordered(platforms),
+    flutterFavoriteOnly,
+    sort,
+  );
 }
 
 @immutable

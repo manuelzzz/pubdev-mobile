@@ -15,8 +15,9 @@ class LoadingShimmerList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    final placeholderColor =
-        colorScheme.surfaceContainerHighest.withValues(alpha: 0.75);
+    final placeholderColor = colorScheme.surfaceContainerHighest.withValues(
+      alpha: 0.75,
+    );
 
     return ListView.separated(
       padding: padding,
@@ -60,11 +61,7 @@ class LoadingShimmerList extends StatelessWidget {
                   color: placeholderColor,
                 ),
                 const SizedBox(height: 6),
-                _SkeletonBox(
-                  width: 220,
-                  height: 13,
-                  color: placeholderColor,
-                ),
+                _SkeletonBox(width: 220, height: 13, color: placeholderColor),
                 const SizedBox(height: 14),
                 Row(
                   children: [

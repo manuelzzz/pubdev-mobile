@@ -24,10 +24,7 @@ class PubApiService {
     int page = 1,
     String? sort,
   }) async {
-    final queryParams = <String, dynamic>{
-      'q': query,
-      'page': page,
-    };
+    final queryParams = <String, dynamic>{'q': query, 'page': page};
     if (sort != null && sort.isNotEmpty) {
       queryParams['sort'] = sort;
     }
@@ -82,8 +79,9 @@ class PubApiService {
           options: Options(validateStatus: (status) => (status ?? 500) < 500),
         );
         final lengthHeader = head.headers.value('content-length');
-        final contentLength =
-            lengthHeader != null ? int.tryParse(lengthHeader) : null;
+        final contentLength = lengthHeader != null
+            ? int.tryParse(lengthHeader)
+            : null;
 
         if (contentLength == null || contentLength <= _maxArchiveBytes) {
           final response = await _dio.get<List<int>>(
@@ -98,9 +96,7 @@ class PubApiService {
               data.isNotEmpty &&
               data.length <= _maxArchiveBytes) {
             final bytes = Uint8List.fromList(data);
-            final docs = await Isolate.run(
-              () => _extractDocsFromTarGz(bytes),
-            );
+            final docs = await Isolate.run(() => _extractDocsFromTarGz(bytes));
             if (docs.readme != null || docs.changelog != null) {
               return docs;
             }
@@ -150,8 +146,9 @@ class PubApiService {
     final uri = Uri.tryParse(repoUrl.trim());
     if (uri == null || uri.host.toLowerCase() != 'github.com') return null;
 
-    final segments =
-        uri.pathSegments.where((segment) => segment.isNotEmpty).toList();
+    final segments = uri.pathSegments
+        .where((segment) => segment.isNotEmpty)
+        .toList();
     if (segments.length < 2) return null;
 
     final owner = segments[0];
@@ -162,7 +159,9 @@ class PubApiService {
     // Handle https://github.com/owner/repo/tree/branch/subpath
     if (segments.length >= 4 && segments[2] == 'tree') {
       final branch = segments[3];
-      final subpath = segments.length > 4 ? '/${segments.sublist(4).join('/')}' : '';
+      final subpath = segments.length > 4
+          ? '/${segments.sublist(4).join('/')}'
+          : '';
       return 'https://raw.githubusercontent.com/$owner/$repo/$branch$subpath';
     }
 

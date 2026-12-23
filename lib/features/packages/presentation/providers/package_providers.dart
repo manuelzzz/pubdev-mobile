@@ -23,10 +23,7 @@ final homeSectionsProvider = FutureProvider<HomeSectionsData>((ref) async {
   final repo = ref.watch(packageRepositoryProvider);
 
   final results = await Future.wait([
-    repo.searchPackages(
-      const SearchFilter(flutterFavoriteOnly: true),
-      page: 1,
-    ),
+    repo.searchPackages(const SearchFilter(flutterFavoriteOnly: true), page: 1),
     repo.searchPackages(
       const SearchFilter(sdk: 'flutter', sort: SearchSort.relevance),
       page: 1,
@@ -35,10 +32,7 @@ final homeSectionsProvider = FutureProvider<HomeSectionsData>((ref) async {
       const SearchFilter(sdk: 'dart', sort: SearchSort.relevance),
       page: 1,
     ),
-    repo.searchPackages(
-      const SearchFilter(sort: SearchSort.updated),
-      page: 1,
-    ),
+    repo.searchPackages(const SearchFilter(sort: SearchSort.updated), page: 1),
   ]);
 
   return HomeSectionsData(
@@ -51,8 +45,8 @@ final homeSectionsProvider = FutureProvider<HomeSectionsData>((ref) async {
 
 final searchFilterProvider =
     NotifierProvider<SearchFilterNotifier, SearchFilter>(
-  SearchFilterNotifier.new,
-);
+      SearchFilterNotifier.new,
+    );
 
 class SearchFilterNotifier extends Notifier<SearchFilter> {
   @override
@@ -135,8 +129,8 @@ class SearchResultsState {
 
 final searchResultsProvider =
     AsyncNotifierProvider<SearchResultsNotifier, SearchResultsState>(
-  SearchResultsNotifier.new,
-);
+      SearchResultsNotifier.new,
+    );
 
 class SearchResultsNotifier extends AsyncNotifier<SearchResultsState> {
   @override
@@ -196,8 +190,10 @@ class SearchResultsNotifier extends AsyncNotifier<SearchResultsState> {
   }
 }
 
-final packageDetailProvider =
-    FutureProvider.family<PackageDetail, String>((ref, name) async {
+final packageDetailProvider = FutureProvider.family<PackageDetail, String>((
+  ref,
+  name,
+) async {
   final repo = ref.watch(packageRepositoryProvider);
   return repo.getPackageDetail(name);
 });
@@ -209,8 +205,10 @@ typedef PackageDocsKey = ({
   String? repositoryUrl,
 });
 
-final packageDocsProvider =
-    FutureProvider.family<PackageDocs, PackageDocsKey>((ref, key) async {
+final packageDocsProvider = FutureProvider.family<PackageDocs, PackageDocsKey>((
+  ref,
+  key,
+) async {
   final repo = ref.watch(packageRepositoryProvider);
   return repo.getPackageDocs(
     name: key.name,

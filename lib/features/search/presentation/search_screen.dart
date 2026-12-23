@@ -95,10 +95,8 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                       children: [
                         Text(
                           'Filtrar por plataforma',
-                          style:
-                              Theme.of(context).textTheme.titleMedium?.copyWith(
-                                    fontWeight: FontWeight.w700,
-                                  ),
+                          style: Theme.of(context).textTheme.titleMedium
+                              ?.copyWith(fontWeight: FontWeight.w700),
                         ),
                         const Spacer(),
                         if (selected.isNotEmpty)
@@ -173,9 +171,8 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                   ),
                   child: Text(
                     'Ordenar por',
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.w700,
-                        ),
+                    style: Theme.of(context).textTheme.titleMedium
+                        ?.copyWith(fontWeight: FontWeight.w700),
                   ),
                 ),
                 for (final sort in SearchSort.values)
@@ -335,8 +332,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                   return EmptyStateView(
                     icon: Icons.search_off_rounded,
                     title: 'Nenhum pacote encontrado',
-                    subtitle:
-                        'Tente ajustar os termos de busca ou remover alguns filtros.',
+                    subtitle: 'Tente ajustar os termos de busca ou remover alguns filtros.',
                     actionLabel: 'Limpar filtros',
                     onAction: () {
                       _debounce?.cancel();
@@ -353,7 +349,8 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                     controller: _scrollController,
                     padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
                     itemCount:
-                        state.packages.length + (state.hasNext || state.loadMoreError != null ? 1 : 0),
+                        state.packages.length +
+                        (state.hasNext || state.loadMoreError != null ? 1 : 0),
                     separatorBuilder: (_, _) => const SizedBox(height: 12),
                     itemBuilder: (context, index) {
                       if (index >= state.packages.length) {

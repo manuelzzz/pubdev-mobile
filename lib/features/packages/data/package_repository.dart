@@ -4,10 +4,7 @@ import '../../../core/network/pub_api_service.dart';
 import '../domain/package_models.dart';
 
 abstract class PackageRepository {
-  Future<SearchResultPage> searchPackages(
-    SearchFilter filter, {
-    int page = 1,
-  });
+  Future<SearchResultPage> searchPackages(SearchFilter filter, {int page = 1});
 
   Future<List<PackageSummary>> enrichPackages(List<String> names);
 
@@ -98,14 +95,16 @@ class PubPackageRepository implements PackageRepository {
         return copy;
       case SearchSort.points:
         copy.sort(
-          (a, b) =>
-              (b.score.grantedPoints ?? -1).compareTo(a.score.grantedPoints ?? -1),
+          (a, b) => (b.score.grantedPoints ?? -1).compareTo(
+            a.score.grantedPoints ?? -1,
+          ),
         );
         return copy;
       case SearchSort.downloads:
         copy.sort(
-          (a, b) => (b.score.downloadCount30Days ?? -1)
-              .compareTo(a.score.downloadCount30Days ?? -1),
+          (a, b) => (b.score.downloadCount30Days ?? -1).compareTo(
+            a.score.downloadCount30Days ?? -1,
+          ),
         );
         return copy;
       case SearchSort.updated:

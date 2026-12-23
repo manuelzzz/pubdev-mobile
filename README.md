@@ -1,5 +1,7 @@
 # pub.dev Mobile
 
+[![CI](https://github.com/manuelzzz/pubdev-mobile/actions/workflows/ci.yaml/badge.svg)](https://github.com/manuelzzz/pubdev-mobile/actions/workflows/ci.yaml)
+
 Aplicativo Flutter para explorar pacotes Dart e Flutter diretamente do [pub.dev](https://pub.dev).
 
 ## Funcionalidades (MVP)

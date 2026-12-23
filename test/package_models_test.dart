@@ -9,17 +9,15 @@ void main() {
         'isDiscontinued': false,
         'latest': {
           'version': '2.0.0',
-          'archive_url': 'https://pub.dev/packages/demo_pkg/versions/2.0.0.tar.gz',
+          'archive_url':
+              'https://pub.dev/packages/demo_pkg/versions/2.0.0.tar.gz',
           'published': '2026-10-01T12:00:00.000Z',
           'pubspec': {
             'name': 'demo_pkg',
             'version': '2.0.0',
             'description': 'A demo package for testing.',
             'repository': 'https://github.com/example/demo_pkg',
-            'environment': {
-              'sdk': '^3.5.0',
-              'flutter': '>=3.24.0',
-            },
+            'environment': {'sdk': '^3.5.0', 'flutter': '>=3.24.0'},
             'dependencies': {
               'flutter': {'sdk': 'flutter'},
               'http': '^1.2.0',
@@ -36,7 +34,8 @@ void main() {
         'versions': [
           {
             'version': '1.0.0',
-            'archive_url': 'https://pub.dev/packages/demo_pkg/versions/1.0.0.tar.gz',
+            'archive_url':
+                'https://pub.dev/packages/demo_pkg/versions/1.0.0.tar.gz',
             'published': '2025-01-10T09:00:00.000Z',
             'pubspec': {
               'name': 'demo_pkg',
@@ -46,7 +45,8 @@ void main() {
           },
           {
             'version': '2.0.0',
-            'archive_url': 'https://pub.dev/packages/demo_pkg/versions/2.0.0.tar.gz',
+            'archive_url':
+                'https://pub.dev/packages/demo_pkg/versions/2.0.0.tar.gz',
             'published': '2026-10-01T12:00:00.000Z',
             'pubspec': {
               'name': 'demo_pkg',
@@ -66,7 +66,10 @@ void main() {
       expect(info.latest.pubspec.dependencies['flutter'], 'sdk: flutter');
       expect(info.latest.pubspec.dependencies['http'], '^1.2.0');
       expect(info.latest.pubspec.dependencies['meta'], 'any');
-      expect(info.latest.pubspec.dependencies['local_pkg'], 'path: ../local_pkg');
+      expect(
+        info.latest.pubspec.dependencies['local_pkg'],
+        'path: ../local_pkg',
+      );
       expect(info.latest.pubspec.devDependencies['lints'], '^5.0.0');
       expect(info.latest.pubspec.topics, ['http', 'utility']);
     });

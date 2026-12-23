@@ -43,7 +43,12 @@ class _FakePackageRepository implements PackageRepository {
       maxPoints: 160,
       likeCount: 3100,
       downloadCount30Days: 950000,
-      tags: ['is:flutter-favorite', 'sdk:flutter', 'sdk:dart', 'platform:android'],
+      tags: [
+        'is:flutter-favorite',
+        'sdk:flutter',
+        'sdk:dart',
+        'platform:android',
+      ],
     ),
     publisherId: 'dash-overflow.net',
   );
@@ -87,52 +92,59 @@ class _FakePackageRepository implements PackageRepository {
 }
 
 void main() {
-  testWidgets('Home renders packages, opens detail tabs, and navigates bottom tabs', (tester) async {
-    SharedPreferences.setMockInitialValues({});
-    final prefs = await SharedPreferences.getInstance();
+  testWidgets(
+    'Home renders packages, opens detail tabs, and navigates bottom tabs',
+    (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      final prefs = await SharedPreferences.getInstance();
 
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [
-          sharedPreferencesProvider.overrideWithValue(prefs),
-          packageRepositoryProvider.overrideWithValue(_FakePackageRepository()),
-        ],
-        child: const PubDevApp(),
-      ),
-    );
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            sharedPreferencesProvider.overrideWithValue(prefs),
+            packageRepositoryProvider.overrideWithValue(
+              _FakePackageRepository(),
+            ),
+          ],
+          child: const PubDevApp(),
+        ),
+      );
 
-    await tester.pumpAndSettle();
+      await tester.pumpAndSettle();
 
-    expect(find.text('Descubra pacotes Dart & Flutter'), findsOneWidget);
-    expect(find.text('Flutter Favorites'), findsOneWidget);
-    expect(find.text('riverpod'), findsWidgets);
+      expect(find.text('Descubra pacotes Dart & Flutter'), findsOneWidget);
+      expect(find.text('Flutter Favorites'), findsOneWidget);
+      expect(find.text('riverpod'), findsWidgets);
 
-    // Tap the package card to open PackageDetailScreen.
-    await tester.tap(find.text('riverpod').first);
-    await tester.pumpAndSettle();
+      // Tap the package card to open PackageDetailScreen.
+      await tester.tap(find.text('riverpod').first);
+      await tester.pumpAndSettle();
 
-    expect(find.text('README'), findsOneWidget);
-    expect(find.text('Changelog'), findsOneWidget);
-    expect(find.text('Versões'), findsOneWidget);
-    expect(find.text('Info'), findsOneWidget);
-    expect(find.text('flutter pub add riverpod'), findsOneWidget);
+      expect(find.text('README'), findsOneWidget);
+      expect(find.text('Changelog'), findsOneWidget);
+      expect(find.text('Versões'), findsOneWidget);
+      expect(find.text('Info'), findsOneWidget);
+      expect(find.text('flutter pub add riverpod'), findsOneWidget);
 
-    // Go back to Home.
-    await tester.pageBack();
-    await tester.pumpAndSettle();
+      // Go back to Home.
+      await tester.pageBack();
+      await tester.pumpAndSettle();
 
-    // Navigate to Search tab.
-    await tester.tap(find.text('Buscar'));
-    await tester.pumpAndSettle();
-    expect(find.text('Buscar pacotes'), findsOneWidget);
+      // Navigate to Search tab.
+      await tester.tap(find.text('Buscar'));
+      await tester.pumpAndSettle();
+      expect(find.text('Buscar pacotes'), findsOneWidget);
 
-    // Navigate to Favorites tab (empty initially).
-    await tester.tap(find.text('Favoritos'));
-    await tester.pumpAndSettle();
-    expect(find.text('Nenhum favorito ainda'), findsOneWidget);
-  });
+      // Navigate to Favorites tab (empty initially).
+      await tester.tap(find.text('Favoritos'));
+      await tester.pumpAndSettle();
+      expect(find.text('Nenhum favorito ainda'), findsOneWidget);
+    },
+  );
 
-  testWidgets('PackageCard does not overflow on narrow screens', (tester) async {
+  testWidgets('PackageCard does not overflow on narrow screens', (
+    tester,
+  ) async {
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
 
@@ -160,18 +172,13 @@ void main() {
 
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [
-          sharedPreferencesProvider.overrideWithValue(prefs),
-        ],
+        overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
         child: MaterialApp(
           home: Scaffold(
             body: Center(
               child: SizedBox(
                 width: 320,
-                child: PackageCard(
-                  package: longPackage,
-                  onTap: () {},
-                ),
+                child: PackageCard(package: longPackage, onTap: () {}),
               ),
             ),
           ),

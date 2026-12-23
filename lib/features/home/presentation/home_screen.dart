@@ -19,7 +19,8 @@ class HomeScreen extends ConsumerWidget {
     final themeMode = ref.watch(themeModeProvider);
     final homeAsync = ref.watch(homeSectionsProvider);
 
-    final isDark = themeMode == ThemeMode.dark ||
+    final isDark =
+        themeMode == ThemeMode.dark ||
         (themeMode == ThemeMode.system &&
             MediaQuery.platformBrightnessOf(context) == Brightness.dark);
 
@@ -107,8 +108,9 @@ class HomeScreen extends ConsumerWidget {
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(14),
                             border: Border.all(
-                              color: colorScheme.outlineVariant
-                                  .withValues(alpha: 0.7),
+                              color: colorScheme.outlineVariant.withValues(
+                                alpha: 0.7,
+                              ),
                             ),
                           ),
                           child: Row(
@@ -244,10 +246,7 @@ class _HomeSection extends StatelessWidget {
                     ),
                   ),
                 ),
-                TextButton(
-                  onPressed: onSeeMore,
-                  child: const Text('Ver mais'),
-                ),
+                TextButton(onPressed: onSeeMore, child: const Text('Ver mais')),
               ],
             ),
           ),
