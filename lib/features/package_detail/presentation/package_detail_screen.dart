@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -584,6 +584,10 @@ class _DocsTab extends ConsumerWidget {
           );
         }
 
+        final theme = Theme.of(context);
+        final colorScheme = theme.colorScheme;
+        final textTheme = theme.textTheme;
+
         return Markdown(
           data: content,
           selectable: true,
@@ -593,13 +597,31 @@ class _DocsTab extends ConsumerWidget {
               onTapLink(href);
             }
           },
-          styleSheet: MarkdownStyleSheet.fromTheme(Theme.of(context)).copyWith(
-            code: Theme.of(context).textTheme.bodySmall
-                ?.copyWith(fontFamily: 'monospace'),
+          styleSheet: MarkdownStyleSheet(
+            p: textTheme.bodyMedium,
+            h1: textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w700),
+            h2: textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
+            h3: textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600),
+            h4: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+            h5: textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
+            h6: textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w600),
+            a: TextStyle(color: colorScheme.primary),
+            code: textTheme.bodySmall?.copyWith(
+              fontFamily: 'monospace',
+              backgroundColor: colorScheme.surfaceContainerHighest.withValues(
+                alpha: 0.5,
+              ),
+            ),
             codeblockDecoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.surfaceContainerHighest
-                  .withValues(alpha: 0.7),
+              color: colorScheme.surfaceContainerHighest.withValues(alpha: 0.7),
               borderRadius: BorderRadius.circular(10),
+            ),
+            blockquoteDecoration: BoxDecoration(
+              color: colorScheme.surfaceContainerHighest.withValues(alpha: 0.4),
+              borderRadius: BorderRadius.circular(8),
+              border: Border(
+                left: BorderSide(color: colorScheme.primary, width: 3),
+              ),
             ),
           ),
         );

@@ -42,6 +42,7 @@ dependencies:
   archive: ^4.7.1
   url_launcher: ^6.3.3
   intl: ^0.20.3
+  material_ui: ^1.14.0
 
 dev_dependencies:
   flutter_test:
