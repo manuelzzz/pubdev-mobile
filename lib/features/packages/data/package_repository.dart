@@ -6,9 +6,17 @@ import '../domain/package_models.dart';
 abstract class PackageRepository {
   Future<SearchResultPage> searchPackages(SearchFilter filter, {int page = 1});
 
-  Future<List<PackageSummary>> enrichPackages(List<String> names);
+  Future<List<String>> getPublisherPackageNames(String publisherId);
 
-  Future<PackageDetail> getPackageDetail(String name);
+  Future<List<PackageSummary>> enrichPackages(
+    List<String> names, {
+    bool forceRefresh = false,
+  });
+
+  Future<PackageDetail> getPackageDetail(
+    String name, {
+    bool forceRefresh = false,
+  });
 
   Future<PackageDocs> getPackageDocs({
     required String name,
@@ -38,6 +46,7 @@ class PubPackageRepository implements PackageRepository {
 
   static const Duration _cacheTtl = Duration(minutes: 10);
   static const int _enrichBatchSize = 5;
+  static const int _maxPublisherPages = 20;
 
   final Map<String, _CacheEntry<PackageDetail>> _detailCache = {};
   final Map<String, _CacheEntry<PackageDocs>> _docsCache = {};
@@ -120,7 +129,39 @@ class PubPackageRepository implements PackageRepository {
   }
 
   @override
-  Future<List<PackageSummary>> enrichPackages(List<String> names) async {
+  Future<List<String>> getPublisherPackageNames(String publisherId) async {
+    final normalized = publisherId.trim().toLowerCase();
+    if (normalized.isEmpty) return const [];
+
+    final collected = <String>{};
+    var page = 1;
+    while (page <= _maxPublisherPages) {
+      final json = await _api.searchPackages(
+        query: 'publisher:$normalized',
+        page: page,
+      );
+
+      final rawPackages = json['packages'];
+      if (rawPackages is List) {
+        for (final item in rawPackages) {
+          if (item is Map && item['package'] is String) {
+            collected.add(item['package'] as String);
+          }
+        }
+      }
+
+      if (json['next'] == null) break;
+      page++;
+    }
+
+    return collected.toList()..sort();
+  }
+
+  @override
+  Future<List<PackageSummary>> enrichPackages(
+    List<String> names, {
+    bool forceRefresh = false,
+  }) async {
     final results = <PackageSummary>[];
     for (var i = 0; i < names.length; i += _enrichBatchSize) {
       final end = (i + _enrichBatchSize < names.length)
@@ -130,7 +171,10 @@ class PubPackageRepository implements PackageRepository {
       final batchResults = await Future.wait(
         batch.map((name) async {
           try {
-            final detail = await getPackageDetail(name);
+            final detail = await getPackageDetail(
+              name,
+              forceRefresh: forceRefresh,
+            );
             return PackageSummary.fromDetail(detail);
           } catch (_) {
             return null;
@@ -143,9 +187,12 @@ class PubPackageRepository implements PackageRepository {
   }
 
   @override
-  Future<PackageDetail> getPackageDetail(String name) async {
+  Future<PackageDetail> getPackageDetail(
+    String name, {
+    bool forceRefresh = false,
+  }) async {
     final cached = _detailCache[name];
-    if (cached != null && !cached.isExpired(_cacheTtl)) {
+    if (!forceRefresh && cached != null && !cached.isExpired(_cacheTtl)) {
       return cached.value;
     }
 
