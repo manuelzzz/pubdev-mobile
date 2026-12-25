@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../features/favorites/presentation/favorites_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
+import '../../features/my_packages/presentation/my_packages_screen.dart';
 import '../../features/package_detail/presentation/package_detail_screen.dart';
 import '../../features/search/presentation/search_screen.dart';
 
@@ -37,6 +38,14 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: '/favorites',
                 builder: (context, state) => const FavoritesScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/my-packages',
+                builder: (context, state) => const MyPackagesScreen(),
               ),
             ],
           ),
@@ -87,6 +96,11 @@ class _AppShell extends StatelessWidget {
             icon: Icon(Icons.favorite_outline_rounded),
             selectedIcon: Icon(Icons.favorite_rounded),
             label: 'Favoritos',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.inventory_2_outlined),
+            selectedIcon: Icon(Icons.inventory_2_rounded),
+            label: 'Meus Pacotes',
           ),
         ],
       ),

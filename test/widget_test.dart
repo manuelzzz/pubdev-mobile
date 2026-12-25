@@ -68,12 +68,23 @@ class _FakePackageRepository implements PackageRepository {
   }
 
   @override
-  Future<List<PackageSummary>> enrichPackages(List<String> names) async {
+  Future<List<String>> getPublisherPackageNames(String publisherId) async {
+    return publisherId == 'dash-overflow.net' ? const ['riverpod'] : const [];
+  }
+
+  @override
+  Future<List<PackageSummary>> enrichPackages(
+    List<String> names, {
+    bool forceRefresh = false,
+  }) async {
     return names.map((name) => _sampleSummary).toList(growable: false);
   }
 
   @override
-  Future<PackageDetail> getPackageDetail(String name) async {
+  Future<PackageDetail> getPackageDetail(
+    String name, {
+    bool forceRefresh = false,
+  }) async {
     return _sampleDetail;
   }
 
